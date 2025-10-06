@@ -1,0 +1,524 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FLAGS
+%
+\newif\iffull
+\fulltrue
+%\fullfalse
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\iffull
+  \documentclass[11pt,letterpaper]{article}
+  \usepackage[notes=true]{dtrt}
+  \usepackage{fullpage}
+\else
+  \documentclass[letter]{llncs}
+  \usepackage[notes=xxx,llncssubsub]{dtrt}
+\fi
+
+\iffull
+  \usepackage[backend=bibtex8,style=alphabetic,maxnames=8,maxalphanames=8,sorting=anyt]{biblatex}
+  \bibliography{references}
+\else
+\usepackage[
+  style=alphabetic,
+  firstinits,
+  backend=bibtex,
+  maxalphanames=4,
+  minalphanames=3,
+  maxbibnames=15,
+]{biblatex}
+\AtEveryBibitem{%
+  \ifentrytype{inproceedings}{%
+    \clearfield{year}%
+    \clearfield{pages}%
+    \clearfield{booktitle}%
+    \clearfield{note}%
+  }{%
+  }%
+}
+\AtEveryBibitem{%
+  \ifentrytype{misc}{%
+    \clearfield{year}%
+  }{%
+  }%
+}
+\AtEveryBibitem{%
+  \ifentrytype{article}{%
+    \clearfield{pages}%
+    \clearfield{volume}%
+    \clearfield{number}%
+    \clearfield{month}%
+  }{%
+  }%
+}
+
+% \DeclareNameFormat{}{\usebibmacro{name:first-last}{}{#5}{#1}{#7}\usebibmacro{name:andothers}}
+\DeclareFieldFormat[misc]{title}{\mkbibquote{#1\isdot}}
+\bibliography{references}
+\fi
+\renewcommand*{\bibfont}{\small}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PACKAGES
+\iffull
+\usepackage{amsthm}
+\else
+\let\proof\relax
+\let\endproof\relax
+\usepackage{amsthm}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{float}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{setspace}
+%\usepackage{bbm}
+\usepackage{mathbbol} % replaces bbm
+\DeclareSymbolFontAlphabet{\mathbb}{AMSb}
+\DeclareSymbolFontAlphabet{\mathbbm}{bbold}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{paralist}
+\usepackage{enumitem}
+  \setlist[itemize]{leftmargin=*}
+  \setlist[enumerate]{leftmargin=*}
+\usepackage{soul}
+\usepackage{xspace}
+
+
+\usepackage[nameinlink]{cleveref}
+  \creflabelformat{equation}{#2#1#3}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{mathtools}
+
+\usepackage{paralist}
+
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{patterns}
+
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{xfrac}
+
+\iffull
+\usepackage[margin=4mm,small,labelfont=bf]{caption}
+\fi
+
+\usepackage{subcaption}
+\usepackage{diagbox}
+\usepackage{bold-extra}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% AUTHOR NOTES
+%
+\newcommand{\giacomo}[1]{\dtcolornote[Giacomo]{blue}{#1}}
+\newcommand{\dan}[1]{\dtcolornote[Dan]{red}{#1}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ENVIRONMENTS
+%
+
+% amsthm defs
+% non-nested
+\newtheorem{itheorem}{Theorem}%[section]
+\newtheorem{iconjecture}{Conjecture}%[section]
+\newtheorem{idefinition}{Definition}
+\newtheorem{ilemma}{Lemma}%[section]
+\newtheorem{iconstruction}{Construction}%[section]
+\newtheorem{icorollary}{Corollary}%[section]
+\newtheorem{iclaim}{Claim}
+\newtheorem{ifact}{Fact}
+\iffull
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\else
+\let\claim\relax % undefine the environment
+\spnewtheorem{claim}[lemma]{Claim}{\bfseries}{\rmfamily}
+\fi
+
+\crefname{claim}{claim}{claims}
+\newtheorem{folklore}[theorem]{Folklore}
+\crefname{conjecture}{conjecture}{conjectures}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition} % non-italics
+\iffull
+\newtheorem{example}{Example}
+\newtheorem{remark}[theorem]{Remark}
+\fi
+\newtheorem{construction}[theorem]{Construction}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FORMAT
+\newcommand{\keywords}[1]{\bigskip\par\noindent{\footnotesize\textbf{Keywords\/}: #1}}
+\newcommand{\FormatAuthor}[3]{
+\begin{tabular}{c}
+#1 \\ {\small\texttt{#2}} \\ {\small #3}
+\end{tabular}
+}
+\newcommand{\doclearpage}{%
+\iffull
+\clearpage
+\fi
+}
+\newcommand{\defemph}[1]{\textbf{\emph{#1}}}
+\newcommand{\DoQuote}[1]{``#1''}
+
+\newenvironment{boxfig}[2]{\begin{figure}[#1]\fbox{\begin{minipage}{\linewidth}
+				\vspace{0.2em}
+				\makebox[0.025\linewidth]{}
+				\begin{minipage}{0.95\linewidth}
+					{{
+							#2 }}
+				\end{minipage}
+				\vspace{0.2em}
+	\end{minipage}}}{\end{figure}}
+
+
+\newcommand{\pprotocol}[4]{
+	\begin{boxfig}{H}{
+			\begin{center}
+				\textbf{#1}
+			\end{center}
+			#4
+			\vspace{0.2em} } \caption{\label{#3} #2}
+	\end{boxfig}
+}
+\newcommand{\protocol}[4]{
+	\pprotocol{#1}{#2}{#3}{#4} }
+%Example:
+%\protocol{Header}{Caption}{label}{the protocol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MACROS
+
+\renewcommand{\enspace}{\ensuremath{\thinspace}}
+% operators
+\newcommand{\arkworks}{\texttt{arkworks}}
+\newcommand{\norm}[1]{\ensuremath{\left\lVert#1\right\rVert}}
+\newcommand{\abs}[1]{\ensuremath{\Big\vert#1\Big\vert}}
+\newcommand{\ip}[1]{\ensuremath{\left\langle #1 \right\rangle}}
+\newcommand{\floor}[1]{\ensuremath{\left\lfloor#1\right\rfloor}}
+\newcommand{\ceil}[1]{\ensuremath{\left\lceil#1\right\rceil}}
+\newcommand{\argmax}{\ensuremath{\mathrm{argmax}}}
+\newcommand{\argmin}{\ensuremath{\mathrm{argmin}}}
+\newcommand{\xor}{\ensuremath{\oplus}}
+\newcommand{\rest}{\mathord{\upharpoonright}}
+\newcommand{\sign}{\ensuremath{\mathrm{sgn}}}
+\newcommand{\sqrbkt}[1]{\left [#1\right]}
+\newcommand{\bkt}[1]{\ensuremath{\left (#1\right)}}
+\newcommand{\concat}{\|}
+
+% objects
+\newcommand{\B}{\ensuremath{\mathbb{B}}}
+\newcommand{\F}{\ensuremath{\mathbb{F}}}
+\newcommand{\FExt}{\ensuremath{\mathbb{H}}}
+\newcommand{\K}{\ensuremath{\mathbb{K}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\CX}{\ensuremath{\mathbb{C}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+\newcommand{\pmset}{\ensuremath{\{-1,1\}}}
+\newcommand{\poly}{\ensuremath{\mathrm{poly}}}
+
+\newcommand{\Bits}{\{0,1\}}
+\newcommand{\Set}{S}
+
+% complexity symbols
+\newcommand{\IOP}{\mathrm{IOP}}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\PClass}{\mathrm{P}}
+
+% complexity measures
+\newcommand{\Time}{\mathsf{t}}
+
+\newcommand{\OracleProof}{\pi}
+
+% malicious
+\newcommand{\Malicious}[1]{\tilde{#1}}
+
+% language and relation
+\newcommand{\Relaxed}[1]{{#1}_{\Tiny{\leq \Distance}}}
+\newcommand{\Relation}{\mathcal{R}}
+\newcommand{\RelaxedRelation}{\tilde{\mathcal{R}}}
+\newcommand{\Language}{\mathcal{L}}
+\newcommand{\Parameter}{\mathbbm{p}}
+\newcommand{\ParameterSpace}{\mathbbm{P}}
+\newcommand{\Index}{\mathbbm{i}}
+\newcommand{\ShortIndex}{\iota}
+\newcommand{\Instance}{\mathbbm{x}}
+\newcommand{\Witness}{\mathbbm{w}}
+\newcommand{\Proof}{\pi}
+\newcommand{\GetLanguage}[1]{\Language(#1)}
+\newcommand{\Oracle}{\pi}
+\newcommand{\OracleSet}{\Pi}
+
+\newcommand{\ARG}{\mathsf{ARG}}
+\newcommand{\Indexer}{\mathbf{I}}
+\newcommand{\Prover}{\mathbf{P}}
+\newcommand{\Verifier}{\mathbf{V}}
+\newcommand{\Decider}{\mathbf{D}}
+
+\newcommand{\IndexerProof}{\mathbbm{I}}
+\newcommand{\MaliciousIndexerProof}{\Malicious{\IndexerProof}}
+\newcommand{\MaliciousProver}{\Malicious{\Prover}}
+
+\newcommand{\ProverMessage}{\OracleProof}
+\newcommand{\VerifierRandomness}{\rho}
+
+\newcommand{\Tiny}[1]{{\scriptscriptstyle #1}}
+\newcommand{\Completeness}{\alpha}
+\newcommand{\Length}{\mathsf{l}}
+\newcommand{\IndexerLength}{\mathsf{l}_{\Tiny{\IndexerProof}}}
+\newcommand{\FuncNum}{\ell}
+\newcommand{\SeedLength}{\mathsf{w}}
+\newcommand{\LengthTotal}{\mathsf{l}_{\Tiny{\mathsf{tot}}}}
+\newcommand{\Queries}{\mathsf{q}}
+\newcommand{\QueriesMessages}{\Queries_{\FuncNum}}
+\newcommand{\QueriesProof}{\Queries_{\Tiny{\OracleProof}}}
+\newcommand{\Randomness}{\mathsf{r}}
+\newcommand{\Round}{\mathsf{k}}
+\newcommand{\Soundness}{\beta}
+\newcommand{\Knowledge}{\kappa}
+\newcommand{\Alphabet}{\Sigma}
+\newcommand{\AlphabetSize}{\lambda}
+\newcommand{\RBRSoundness}{\beta_{ \Tiny{\mathrm{rbr}}}}
+\newcommand{\Error}{\varepsilon}
+\newcommand{\ErrorCustom}[1]{\Error_{#1}}
+
+\newcommand{\TimeI}{\mathsf{it}}
+\newcommand{\TimeP}{\mathsf{pt}}
+\newcommand{\TimeV}{\mathsf{vt}}
+\newcommand{\TimeD}{\mathsf{dt}}
+\newcommand{\TimeVDecision}{\mathsf{d}}
+\newcommand{\TimeE}{\mathsf{et}}
+
+\newcommand{\SecParam}{\lambda}
+\newcommand{\RepetitionParameter}{t}
+\newcommand{\Transcript}{\mathsf{tr}}
+\newcommand{\EmptyTranscript}{\emptyset}
+\newcommand{\Interaction}[2]{\langle #1, #2 \rangle}
+
+\newcommand{\Polynomial}{p}
+\newcommand{\Deg}{\mathsf{deg}}
+\newcommand{\Degree}{d}
+\newcommand{\Domain}{D}
+\newcommand{\HammingDistanceOp}{\Delta}
+\newcommand{\Distance}{\delta}
+\newcommand{\MaxDistance}{\delta^{\star}}
+\newcommand{\HammingBall}[1]{B_{#1}}
+\newcommand{\ReedSolomon}{\mathsf{RS}}
+\newcommand{\ConstrainedReedSolomon}{\mathsf{CRS}}
+\newcommand{\Rate}{\rho}
+\newcommand{\MessageSize}{k}
+\newcommand{\EvaluationDomainSize}{n}
+\newcommand{\EvaluationDomain}{\mathcal{L}}
+\newcommand{\VanishingPolynomial}{\LDE{V}}
+\newcommand{\LagrangePolynomial}{\LDE{L}}
+\newcommand{\LDE}[1]{\hat{#1}}
+\newcommand{\LDEWide}[1]{\widehat{#1}}
+\newcommand{\ErasureCorrector}{\Extractor_{\Code}}
+
+%%%%% List Decoding $$$$$
+\newcommand{\List}{\Lambda}
+
+%%%%%% Prox gaps %%%%%%
+\newcommand{\State}{\mathsf{State}}
+\newcommand{\Func}{f}
+
+\newcommand{\RandomnessSTIR}{\PointOld}
+\newcommand{\RandomnessCombine}{\gamma}
+
+\newcommand{\Extractor}{\mathbf{E}}
+
+\newcommand{\NumVariables}{m}
+\newcommand{\EQPoly}{\mathsf{eq}}
+\newcommand{\vect}[1]{{\bm{#1}}}
+\newcommand{\SumcheckPoly}{\LDE{h}}
+\newcommand{\SumcheckTarget}{\sigma}
+\newcommand{\Code}{\mathcal{C}}
+\newcommand{\CodeInverse}{\Code^{\Tiny{-1}}}
+\newcommand{\LinearCodeDefinition}{\Code\colon \F^{\MessageSize} \to \F^{\EvaluationDomainSize}}
+\newcommand{\CodeEncodingBase}{\mathsf{enc}_{\Code_{\B}}}
+\newcommand{\CodeEncoding}{\mathsf{enc}_{\Code}}
+\newcommand{\CodePerfectDecoding}{\mathsf{dec}_{\Code}}
+\newcommand{\CodeErasureDecoding}{\mathsf{ecor}_{\Code}}
+\newcommand{\CodeDefinition}{\Code\colon \Alphabet^{\MessageSize} \to \Alphabet^{\EvaluationDomainSize}}
+\newcommand{\MinimumDistance}[1]{\Distance(#1)}
+\newcommand{\Codeword}{u}
+\newcommand{\CodewordAlternative}{v}
+\newcommand{\CodeExtractor}{\Extractor_{\Code}}
+\newcommand{\CodeExtractorTime}{\mathsf{et}_{\Code}}
+\newcommand{\ListSize}[2]{\left|\List\left(#1, #2\right)\right|}
+\newcommand{\ListSizeCode}{\ListSize{\Code}{\Distance}}
+
+\DeclareMathOperator{\polylog}{polylog}
+\DeclareMathOperator{\negl}{negl}
+
+%color remapping
+\definecolor{graphgreen}{RGB}{44, 160, 44}
+\colorlet{green}{graphgreen}
+\definecolor{graphblue}{RGB}{31,119, 180}
+\colorlet{blue}{graphblue}
+\definecolor{graphpurple}{RGB}{148,103,189}
+\colorlet{purple}{graphpurple}
+\definecolor{graphred}{RGB}{214,39,40}
+\colorlet{red}{graphred}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title{Attacks and approches to List-Decoding and Correlated Agreement}
+
+\iffull
+\author{
+\begin{tabular}[h!]{cccc}
+\centering
+\FormatAuthor{Giacomo Fenzi}{giacomo.fenzi@epfl.ch}{EPFL} &
+\end{tabular}
+}
+
+\else
+\author{}
+\date{}
+\institute{}
+\fi
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\maketitle
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\iffull
+\else
+\vspace{-1cm}
+\fi
+
+\begin{abstract}
+\XXX
+\keywords{hash-based succinct arguments; proof compression}
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:introduction}
+\XXX
+
+\section{Preliminaries}
+We use the following convention and notations:
+\begin{itemize}[noitemsep]
+\item The \DoQuote{hat} symbol over a function (e.g.\ $\LDE{p}$) denotes a polynomial.
+\item We interchangeably intepret vectors $\vect{f} \in \Alphabet^\EvaluationDomainSize$ as functions $f \colon [\EvaluationDomainSize] \to \Alphabet$. 
+\end{itemize}
+
+We define the notion of Hamming distance, which throught this work is assumed to be fractional Hamming distance.
+\begin{definition}
+Let $f, g\colon S \to \Alphabet$ and let $T \subseteq S$.
+The \defemph{restricted fractional Hamming distance between $f$ and $g$ over $T$} is
+\begin{equation*}
+\Delta_T(f, g) = \Pr_{i \gets T}[f(i) \neq g(i)] \enspace.
+\end{equation*}
+The \defemph{fractional Hamming distance between $f$ and $g$} is $\Delta(f, g) = \Delta_S(f, g)$.
+For a set $\Code$, we write $\Delta_T(f, \Code) = \min_{g \in \Code} \Delta_T(f, g)$ and $\Delta(f, \Code) = \min_{g \in \Code} \Delta(f, g)$.
+\end{definition}
+
+We recall the definition of (linear) error correcting codes.
+
+\begin{definition}
+Let $\F$ be a finite field. A \defemph{error correcting code $\Code$ over an alphabet $\Alphabet$ with block length $\EvaluationDomainSize$} is a subset $\Code \subseteq \Alphabet^\EvaluationDomainSize$.
+The \defemph{minimum distance of} $\Code$ is
+\begin{equation*}
+\MinimumDistance{\Code} \coloneqq \min_{f, g \in \Code} \Delta(f, g) \enspace.
+\end{equation*}
+A \defemph{linear error correcting code} is a error correcting code whose alphabet is a finite field $\F$, and that is a linear subspace of $\F^\EvaluationDomainSize$.
+\end{definition}
+
+We define the list-decoding of an error correcting code.
+
+\begin{definition}
+Let $\Code$ be an error correcting code over alphabet $\Alphabet$ with block length $\EvaluationDomainSize$.
+For any $\Func \colon [\EvaluationDomainSize] \to \Alphabet$ and $\Distance \in (0, 1)$, we define the \defemph{list around $\Func$ at distance $\Distance$} as
+\begin{equation*}
+\List(\Code, \Func, \Distance) \coloneqq \left\{ g \in \Code \; \middle| \; \Delta(f, g) \leq \Distance \right\} \enspace.
+\end{equation*}
+Further, we write $\ListSizeCode \coloneqq \max_\Func |\List(\Code, \Func, \Distance)|$.
+
+\end{definition}
+
+We also recall the definition of an interleaved code.
+\begin{definition}
+Let $\Code$ be an error correcting code over alphabet $\Alphabet$ with block length $\EvaluationDomainSize$, and let $m \in \N$. The \defemph{$m$-interleaved code $\Code^m$} is the code over alphabet $\Alphabet^m$ with block length $\EvaluationDomainSize$ defined as
+\begin{equation*}
+\Code^m \coloneqq \{ (\Codeword_1, \dots, \Codeword_m) \;|\; \forall i \in [m]: \Codeword_i \in \Code \} \subseteq (\Alphabet^m)^\EvaluationDomainSize \enspace.
+\end{equation*}
+\giacomo{Clarify the notation (especially for correlated agreement)}
+\end{definition}
+
+Finally, we recall the definition of the Reed--Solomon code.
+
+\begin{definition}
+Let $\F$ be a finite field, $\EvaluationDomain \subseteq \F$ and $\MessageSize \in \N$. The \defemph{Reed--Solomon code over alphabet $\F$ with message length $\MessageSize$ and evaluation domain $\EvaluationDomain$} is defined as
+\begin{equation*}
+\ReedSolomon[\F, \EvaluationDomain, \MessageSize] \coloneqq \left\{ \Func\colon\EvaluationDomain \to \F \; \middle| \; \exists \LDE{f} \in \F^{< \MessageSize}[X], \forall x \in \EvaluationDomain: \; \LDE{f}(x) = \Func(x) \right\} \enspace.
+\end{equation*}
+We let $\EvaluationDomainSize \coloneqq |\EvaluationDomain|$ denote the block length of the code and $\Rate \coloneqq \frac{\MessageSize}{\EvaluationDomainSize}$ the rate.
+\end{definition}
+Note that we interpret codewords in $\ReedSolomon[\F, \EvaluationDomain, \MessageSize]$ as functions $\Func\colon\EvaluationDomain \to \F$ by making use of the bijection from $[\EvaluationDomainSize]$ to $\EvaluationDomain$.
+
+\doclearpage
+\section*{Acknowledgements}
+
+\noindent Work done in part while the first author was on leave at Succinct and at the Simons Institute.
+
+\printbibliography
+
+\doclearpage
+\appendix
+\end{document}
